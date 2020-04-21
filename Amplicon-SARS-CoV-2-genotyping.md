@@ -1,4 +1,3 @@
-## Amplicon SARS-CoV-2 genotyping
 Here I list my current suggested pipeline on how to use graphtyper to genotype SARS-CoV-2 with amplicon sequence data.
 
 ### Pipeline
