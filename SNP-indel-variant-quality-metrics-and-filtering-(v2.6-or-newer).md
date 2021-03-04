@@ -1,0 +1,9 @@
+v2.6 has all the same metrics as v2.4, and in addition has several new quality metrics tailored to multi-allelic variants that are specified for each alternative allele, instead of one metric for all alleles. These are:
+* QDalt, ALT quality by depth
+* SBalt, read strand bias per ALT
+* MMalt, mismatch percentage in the graph alignment per ALT
+* CRalt, clipped bases percentage in the graph alignment per ALT
+* SDalt, alignment score difference (AS-XS) given by mapper per ALT
+* MQalt, root-mean square mapping quality per ALT
+
+We also trained a new logistic regression classifier, INFO/AAScore, which gives a score between 0 and 1 for each alternative allele. We suggest a threshold of INFO/AAScore > 0.5 but the threshold might be adjusted for different applications.
