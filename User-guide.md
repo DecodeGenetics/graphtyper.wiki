@@ -54,4 +54,9 @@ $ bcftools concat --naive --file-list vcf_file_list -Oz -o large.vcf.gz
 $ tabix -p vcf large.vcf.gz
 ```
 
-Note: replace `results` with `results.sv` if you are genotyping SVs.
+Note: replace `results` with `sv_results` if you are genotyping SVs.
+
+### SNP and indel filtering
+*See [SNP and indel filtering page](https://github.com/DecodeGenetics/graphtyper/wiki/SNP-indel-variant-quality-metrics-and-filtering-(v2.6-or-newer))*
+
+The INFO/AAScore has a score between 0 and 1, higher score indicates a better alternative allele quality. Consider removing anything from your analysis with a score below 0.5, or find another threshold that suits your application.
