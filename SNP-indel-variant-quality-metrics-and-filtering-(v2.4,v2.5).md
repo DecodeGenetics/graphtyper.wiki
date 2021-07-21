@@ -1,7 +1,7 @@
 ## Overview
-The graphtyper output VCFs comply with the variant-call format (VCF) specifications (v4.2). The output VCF files include a simple filter, specified in the FILTER field of the VCF. For a more strict filtering threshold, it is possible to additionally filter based on the INFO/LOGF field, a pre-trained logistic regression classifier based on the GIAB truth sets. The scores of the classifier are between 0 and 1, higher value indicates higher variant quality. We suggest a threshold of 0.5 for applications such as a burden test, but the threshold might be adjusted for different applications. In the training of the model we genotyped
+The graphtyper output VCFs comply with the variant-call format (VCF) specifications (v4.2). The output VCF files include a simple filter, specified in the FILTER field of the VCF. For a more strict filtering threshold, it is possible to additionally filter based on the INFO/LOGF field, a pre-trained logistic regression classifier based on the GIAB truth sets. The scores of the classifier are between 0 and 1, higher value indicates higher variant quality. For single sample calling it is recommended to keep only on the "FILTER=PASS" variants and additionally, in larger genotyping runs, we suggest to keep only alternative allelese with INFO/LOGF > 0.5. This threshold might be adjusted for different applications.
 
-For training LOGF, we genotyped a set of 1250 individuals, the seven GIAB samples and 1243 Icelanders. If a variant was in the GIAB high confidence regions and was called in any of the GIAB samples, it was labelled either as a true positive or false negative depending if it was present in the truth sets. A few variants were labelled as both true positive and a false negative and we removed those from the training. The calculation for the full trained LOGF model is:
+For training INFO/LOGF, we genotyped a set of 1250 individuals, the seven GIAB samples and 1243 Icelanders. If a variant was in the GIAB high confidence regions and was called in any of the GIAB samples, it was labelled either as a true positive or false negative depending if it was present in the truth sets. A few variants were labelled as both true positive and a false negative and we removed those from the training. The calculation for the full trained LOGF model is:
 
 ```
 abhet_bins = [-6.03446, -6.03446, -1.35948, -0.84956, -0.28956, 0, -1.05013, -1.35024, -1.34475, -3.74512]
@@ -12,6 +12,7 @@ logf = 1.0 / (1.0 + exp(-pwr))
 ```
 
 GTYield is defined NumberOfCallsGenotyped/NumberOfSamples. Other metrics used are defined below.
+
 
 ### INFO fields
 
