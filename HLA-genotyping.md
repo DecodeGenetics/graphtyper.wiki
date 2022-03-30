@@ -14,7 +14,7 @@ GENOME=/path/to/genome.fa
 BAMLIST=/path/to/list/of/bams.txt
 THREADS=<number of threads>
 
-## Print commands to run
+## Run HLA typing
 while read chr begin end gene; do
   echo "${GRAPHTYPER} genotype_hla ${GENOME} data/${gene}.vcf.gz --region=${chr}:${begin}-${end} --sams=${BAMLIST} --verbose --threads=${THREADS}"
 done < data/regions.tsv | bash
