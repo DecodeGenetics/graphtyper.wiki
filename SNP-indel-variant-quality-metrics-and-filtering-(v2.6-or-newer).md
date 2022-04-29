@@ -1,4 +1,4 @@
-v2.6 has all the same metrics as v2.4, see [page for v2.4 and older](https://github.com/DecodeGenetics/graphtyper/wiki/SNP-indel-variant-quality-metrics-and-filtering-(v2.6-or-newer)) first. In v2.6 we introduced several new quality metrics tailored to multi-allelic variants that are specified for each alternative allele, instead of one metric for all alleles. These are:
+v2.6 has all the same metrics as v2.5 and older, see [page for v2.5 and older](https://github.com/DecodeGenetics/graphtyper/wiki/SNP-indel-variant-quality-metrics-and-filtering-(v2.4,v2.5)) first. In v2.6 we introduced several new quality metrics tailored to multi-allelic variants that are specified for each alternative allele, instead of one metric for all alleles. These are:
 * QDalt, ALT quality by depth
 * SBalt, read strand bias per ALT
 * MMalt, mismatch percentage in the graph alignment per ALT
