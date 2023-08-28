@@ -49,7 +49,7 @@ If graphtyper is using too much memory for your system you might try setting a l
 The graphtyper output files will be in small regions. If you only have one or a few sample you might want to concatenate them and for that you can use the `bcftools concat --naive` command, for example
 
 ```sh
-$ echo chr{1..22} chrX | tr ' ' '\n' | while read chrom; do; if [[ ! -d results/${chrom} ]]; then continue; fi; find results/${chrom} -name "*.vcf.gz" | sort; done > vcf_file_list
+$ echo chr{1..22} chrX | tr ' ' '\n' | while read chrom; do if [[ ! -d results/${chrom} ]]; then continue; fi; find results/${chrom} -name "*.vcf.gz" | sort; done > vcf_file_list
 $ bcftools concat --naive --file-list vcf_file_list -Oz -o large.vcf.gz
 $ tabix -p vcf large.vcf.gz
 ```
